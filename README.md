@@ -1,20 +1,38 @@
-# VLMNav
-
-Using LLMs and VLMs to make robots navigation more aligned to human behavior
+# VLMNav  
+*Using LLMs + VLMs for human-aligned robot navigation*
 
 ### Current Progress
+1. **Instruction Parsing (LLM – gemini-2.0-flash)**  
+   - Extracts landmarks, actions, behavioral actions, and targets.
 
- - LLM (gemini-2.0-flash) breaks down instruction prompt into landmarks, actions, behavioral actions, targets.
- - Another prompt is used to calculate cost of input behavioral actions
- - VLM (gemini-2.5-flash) is used to detect to landmarks
- - CLIPSeg is used for segmentation of camera vision for detection of behavioral targets
- - input costs are multiplied to segmentation map to get behavioral cost map
+2. **Behavioral Cost Estimation (LLM)**  
+   - Calculates cost for behavioral actions.
 
-Later, cost map will be used to change robot's path.
+3. **Landmark Detection (VLM – gemini-2.5-flash)**  
+   - Identifies landmarks in visual input.
 
-**Run Code**:
-- Create a python file `key.py` containing variable `api_key = "your_gemini_api_key"`
-- Run image_seg.py file
+4. **Target Segmentation (CLIPSeg)**  
+   - Segments camera feed for behavioral targets.
+
+5. **Behavioral Cost Map**  
+   - Combines costs with segmentation to guide navigation.  
+
+ 
+**To Do**: Integrate into path planning.
+
+### Run
+Create key.py and add your api key
 ```bash
+# key.py
+api_key = "your_gemini_api_key"
+```
+```bash
+# run file
 python3 image_seg.py
 ```
+
+References:
+
+BehAV: Behavioral Rule Guided Autonomy Using VLMs for Robot Navigation in Outdoor Scenes
+<br>
+https://arxiv.org/pdf/2409.16484
